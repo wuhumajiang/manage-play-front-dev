@@ -254,6 +254,13 @@ const totalHours = computed(() => {
       </div>
 
       <!-- 评论筛选 -->
+      <!-- 评论列表 -->
+      <div class="comment-filter-buttons">
+        <el-button type="success" @click="setGoodScore">好评</el-button>
+        <el-button type="warning" @click="setMiddleScore">中评</el-button>
+        <el-button type="danger" @click="setBadScore">差评</el-button>
+        <el-button type="info" @click="setDefaultScore">全部评论</el-button>
+      </div>
       <div
         class="comment-item"
         v-for="comment in filteredComments"
@@ -263,13 +270,7 @@ const totalHours = computed(() => {
         <div class="comment-content">{{ comment.content }}</div>
       </div>
 
-      <!-- 评论列表 -->
-      <div class="comment-filter-buttons">
-        <el-button type="success" @click="setGoodScore">好评</el-button>
-        <el-button type="warning" @click="setMiddleScore">中评</el-button>
-        <el-button type="danger" @click="setBadScore">差评</el-button>
-        <el-button type="info" @click="setDefaultScore">全部评论</el-button>
-      </div>
+      
       <div class="comment-box">
         <div
           class="comment-item"
