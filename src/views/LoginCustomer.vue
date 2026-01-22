@@ -155,11 +155,10 @@ const jumpMarketerLogin=()=>{
 /* 样式 */
 .login-page {
     height: 100vh;
-    background-color: #fff;
+    background-color: #fffcfc;
 
     .bg {
-        background: url('@/assets/login_picture.png') no-repeat 60% center / 240px auto,
-            url('@/assets/login_bg.jpg') no-repeat center / cover;
+        background: url('@/assets/login_bg1.jpg') no-repeat center / cover;
         border-radius: 0 20px 20px 0;
     }
 
