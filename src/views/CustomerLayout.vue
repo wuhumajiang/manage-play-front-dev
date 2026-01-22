@@ -70,7 +70,7 @@ const handleCommand=(command)=>{
         <el-aside width="200px">
             <div class="el-aside__logo"></div>
             <!-- 菜单标签 -->
-            <el-menu active-text-color="#ffd04b" background-color="#636161"  text-color="#fff"
+            <el-menu active-text-color="#ffd04b" background-color="#d7ea27"  text-color="#0b0707"
                 router>
                 <el-menu-item index="/place/list">
                     <el-icon>
@@ -181,49 +181,143 @@ const handleCommand=(command)=>{
 
 <style lang="scss" scoped>
 .layout-container {
-    height: 100vh;
+  height: 100vh;
+  background-color: #121212; /* 主背景深黑色 */
 
-    .el-aside {
-        background-color: #636161;
+  /* 左侧菜单 */
+  .el-aside {
+    background-color: #FFA500; /* 橙色侧边栏 */
 
-        &__logo {
-            height: 120px;
-            background: url('@/assets/picture_layout.png') no-repeat center / 120px auto;
-        }
-
-        .el-menu {
-            border-right: none;
-        }
+    &__logo {
+      height: 120px;
+      background: url('@/assets/picture_layout.png') no-repeat center / 120px auto;
     }
 
-    .el-header {
-        background-color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-
-        .el-dropdown__box {
-            display: flex;
-            align-items: center;
-
-            .el-icon {
-                color: #999;
-                margin-left: 10px;
-            }
-
-            &:active,
-            &:focus {
-                outline: none;
-            }
-        }
+    .el-menu {
+      border-right: none;
+      color: #fff; /* 菜单文字白色 */
     }
 
-    .el-footer {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 14px;
-        color: #666;
+    /* 高亮的激活菜单 */
+    .el-menu-item.is-active {
+      color: #FFD700; /* 金黄色高亮 */
     }
+
+    .el-menu-item {
+      &:hover {
+        color: #FFD700; /* 鼠标悬停高亮 */
+      }
+
+      .el-icon {
+        color: #fff; /* 图标白色 */
+      }
+    }
+
+    .el-sub-menu {
+      .el-icon {
+        color: #fff; /* 子菜单图标白色 */
+      }
+    }
+  }
+
+  /* 顶部 Header */
+  .el-header {
+    background-color: #1e1e1e; /* 深灰黑 */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+
+    color: #fff; /* 文字白色 */
+
+    .el-dropdown__box {
+      display: flex;
+      align-items: center;
+
+      .el-icon {
+        color: #FFD700; /* 下拉箭头金色 */
+        margin-left: 10px;
+      }
+
+      &:active,
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+
+  /* 主内容区域 */
+  .el-main {
+    background-color: #121212; /* 深黑背景 */
+    color: #fff; /* 文字白色 */
+  }
+
+  /* 底部 Footer */
+  .el-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #ccc; /* 灰色文字 */
+    background-color: #1e1e1e;
+  }
+
+  /* 卡片、弹窗、抽屉统一深色风格 */
+  .el-card {
+    background-color: #1e1e1e;
+    color: #fff;
+  }
+
+  .el-dialog__body {
+    background-color: #1e1e1e;
+    color: #fff;
+  }
+
+  .el-dialog__header {
+    background-color: #1a1a1a;
+    color: #fff;
+  }
+
+  .el-drawer__body {
+    background-color: #1e1e1e;
+    color: #fff;
+  }
+
+  /* 表单元素 */
+  .el-input__inner,
+  .el-select .el-input__inner {
+    background-color: #2a2a2a;
+    color: #fff;
+  }
+
+  .el-button {
+    color: #fff; /* 按钮文字白色 */
+  }
+
+  /* 评论区域 */
+  .comment-content {
+    color: #fff;
+  }
+
+  .el-rate__item i {
+    color: #f7b500; /* 星星黄色 */
+  }
+
+  .tag {
+    background: #2a2a2a;
+    color: #fff;
+  }
+
+  /* 总价和预约时长高亮 */
+  .total-price {
+    color: #FFD700; /* 金黄色 */
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  .total-price .price {
+    color: #FFD700;
+    font-weight: bold;
+  }
 }
 </style>

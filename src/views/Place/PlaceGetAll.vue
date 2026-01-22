@@ -119,6 +119,33 @@ const filteredComments = computed(() => {
     return !isNaN(score) && score >= lowScore.value && score <= highScore.value;
   })
 })
+// 计算价格
+const totalPrice = computed(() => {
+  const { startTime, endTime } = buyModel.value
+  const pricePerHour = Number(placeModel.value.price) || 0
+
+  if (!startTime || !endTime) return 0
+
+  // 将字符串转换为 Date
+  const start = new Date(startTime.replace(/-/g, '/')) // 防止 Safari / IE 解析失败
+  const end = new Date(endTime.replace(/-/g, '/'))
+
+  const diffMs = end - start
+  if (diffMs <= 0) return 0
+
+  const hours = diffMs / (1000 * 60 * 60) // 毫秒转小时
+  return (hours * pricePerHour).toFixed(2)
+})
+//计算小时
+const totalHours = computed(() => {
+  const { startTime, endTime } = buyModel.value
+  if (!startTime || !endTime) return 0
+  const start = new Date(startTime.replace(/-/g, '/'))
+  const end = new Date(endTime.replace(/-/g, '/'))
+  const diffMs = end - start
+  if (diffMs <= 0) return 0
+  return (diffMs / (1000 * 60 * 60)).toFixed(2)
+})
 </script>
 
 <template>
@@ -278,6 +305,10 @@ const filteredComments = computed(() => {
             value-format="YYYY-MM-DD HH:mm:ss"
             />
         </div>
+        <div class="block total-price">
+          <strong>预约时长:</strong> {{ totalHours }} 小时
+          <strong style="margin-left: 10px;">总价:</strong> ￥{{ totalPrice }}
+        </div>
         <el-button type="primary" @click="addBuy" style="margin-top: 20px; width: 100%;">
         确认预约
         </el-button>
@@ -286,12 +317,15 @@ const filteredComments = computed(() => {
 </template>
 
 <style lang="scss" scoped>
-body {
-  background: red !important;
-}
 .place-page {
+  background-color: #121212; /* 深黑色 */
+  color: #fff; /* 默认文字白色，更清晰 */
+  min-height: 100vh; /* 保证背景铺满屏幕 */
   padding: 10px;
 }
+// .place-page {
+//   padding: 10px;
+// }
 .comment-filter-buttons {
   display: flex;
   gap: 12px; /* 按钮间距 */
@@ -395,5 +429,11 @@ body {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+.total-price {
+  color: #FFD700;  /* 金黄色 */
+  font-weight: bold; /* 可选，加粗更醒目 */
+  font-size: 16px;   /* 可选，根据需要调整大小 */
+  margin-top: 10px;
 }
 </style>
